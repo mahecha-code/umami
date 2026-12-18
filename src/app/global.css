@@ -118,3 +118,85 @@ select:is(:-webkit-autofill, :autofill):focus {
     font-size: 12px;
   }
 }
+
+/* >>> BlueNeuron Harbour theme (deploy/umami) >>> */
+/*
+ * BlueNeuron Labs "Harbour" theme for the Umami dashboard.
+ *
+ * Umami (v3, @umami/react-zen) is styled from CSS custom properties, so this
+ * file only redefines tokens; it never targets components. It is added after
+ * Umami's own stylesheets, either by the reverse proxy (../nginx.conf) or, on
+ * Vercel, by appending it to Umami's global.css (../vercel/apply-theme.sh). The
+ * selectors are doubled (:root:root, .dark.dark) so they win on specificity
+ * whatever the load order. If an Umami update renames a token, the dashboard
+ * falls back to Umami's own look: a cosmetic failure, not a broken page.
+ *
+ * Colours come from the site's Harbour palette (src/lib/palettes.ts):
+ *   ink #071b2b   scene #167d8d   signal #b9e4e8   paper #eeeeee
+ * Text pairings below were checked for WCAG AA (4.5:1).
+ */
+
+/* Shared: a grey ramp tinted toward the ink colour. Umami builds both its light
+   and dark themes from this ramp (dark uses 900 as the page, 800 as raised). */
+:root:root,
+[data-theme="light"][data-theme],
+[data-theme="dark"][data-theme],
+.dark.dark {
+  --zen-palette-50: #f3f6f7;
+  --zen-palette-100: #e8eef0;
+  --zen-palette-200: #d3dde2;
+  --zen-palette-300: #b7c7cf;
+  --zen-palette-400: #8da3ae;
+  --zen-palette-500: #52707f;
+  --zen-palette-600: #315366;
+  --zen-palette-700: #1d3b4f;
+  --zen-palette-800: #0f2a3d;
+  --zen-palette-900: #071b2b;
+  --zen-palette-950: #04121d;
+
+  /* Squarer corners, closer to the marketing site. */
+  --zen-radius: 0.1875rem;
+  --zen-shadow: 0 2px 0 rgb(7 27 43 / 0.12);
+}
+
+/* Light */
+:root:root,
+[data-theme="light"][data-theme] {
+  --zen-primary: #167d8d;
+  --zen-primary-fg: #ffffff;
+  --zen-surface-raised: #eeeeee;
+  --zen-border: #b7c7cf;
+  --zen-focus-ring: #167d8d;
+
+  --zen-status-info: #167d8d;
+  --zen-status-info-bg: #dff0f2;
+  --zen-status-info-fg: #0a4651;
+}
+
+/* Dark: the ink colour is the page, signal is the accent. */
+[data-theme="dark"][data-theme],
+.dark.dark {
+  --zen-primary: #b9e4e8;
+  --zen-primary-fg: #071b2b;
+  --zen-focus-ring: #b9e4e8;
+  /* Restated because the light block above also matches <html> and would
+     otherwise leak its page and border colours into dark mode. */
+  --zen-surface-raised: #0f2a3d;
+  --zen-border: #1d3b4f;
+
+  --zen-status-info: #b9e4e8;
+  --zen-status-info-bg: rgb(185 228 232 / 0.16);
+  --zen-status-info-fg: #d7f0f2;
+}
+
+/* Page background and text use Umami's own tokens (surface-raised, fg), which
+   now resolve to the colours above. Selection and form controls follow the accent. */
+::selection {
+  background: #b9e4e8;
+  color: #071b2b;
+}
+
+html {
+  accent-color: #167d8d;
+}
+/* <<< BlueNeuron Harbour theme <<< */
